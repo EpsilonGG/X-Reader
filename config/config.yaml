@@ -44,6 +44,14 @@ provider:
       - https://nitter.jaydenha.uk
       # 新发现的候选，21 条（比上面两个还多一条），301 到 xitter.cf
       - https://nitter.cf
+      # 2026-12-12 用户指出的 HTML 可用实例（Teapawt 同族；RSS 常见 429，
+      # 浏览器过一次 Cloudflare Quick check 后 profile HTML 可能恢复）。
+      - https://nitter.gq
+      - https://xitter.gq
+      - https://teapawt.org
+      - https://xitter.cf
+      # 2026-12-12 用户建议的 RSS 备用：当前 RSS 不健康，留作 HTML 兜底。
+      - https://nitter.netbub.com
       # 以下按 2026-10-27 实测全部不可用，留作 fallback：实例会复活，
       # 而重排一次只要改这一处
       - https://nitter.tiekoetter.com
@@ -57,6 +65,10 @@ provider:
       - https://nitter.xitter.cc
       - https://x.n0g.xyz
       - https://tw.eir-nya.gay
+      # Added 2026-12-12 at user request. HTML/RSS challenge is passable in a
+      # real browser, but the upstream then answers "Rate limited" for all
+      # probed handles; keep last until a probe returns real items.
+      - https://goyimx.com
 
     # Routes tried per instance:
     #   rss  -> GET /{username}/rss   (small, machine-readable, absolute dates)
@@ -90,9 +102,21 @@ provider:
       - https://shitter.thepixora.com
       - https://nitter.click
       - https://nitter.space
-      - https://goyimx.com
       - https://nitter.cf
       - https://xnologin.com
+      # 2026-12-12 probe: none of the following served real RSS either.
+      # Teapawt siblings are Cloudflare "Quick check" (429); Anubis hosts
+      # disable RSS/profile views after PoW; ruf.st is the mizuki redirect.
+      # Keep as candidates only -- promote after scripts/probe_instances.py
+      # reports non-zero items.
+      - https://nitter.xitter.cc
+      - https://shi.meowing.de
+      - https://nitter.tiekoetter.is
+      - https://ruf.st
+      - https://teapaw.org
+      - https://teapawt.net
+      - https://xitter.cf
+      - https://xnotme.com
 
   xtf:
     enabled: true
