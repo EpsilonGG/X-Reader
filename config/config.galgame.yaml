@@ -108,6 +108,9 @@ provider:
       - https://goyimx.com
       - https://nitter.cf
       - https://xnologin.com
+      # 2026-12-12 user-requested candidates; keep in sync with config.yaml.
+      - https://ruf.st
+      - https://nitter.mizuki.st
 
   xtf:
     enabled: true

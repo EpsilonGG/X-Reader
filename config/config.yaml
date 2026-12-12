@@ -106,13 +106,14 @@ provider:
       - https://xnologin.com
       # 2026-12-12 probe: none of the following served real RSS either.
       # Teapawt siblings are Cloudflare "Quick check" (429); Anubis hosts
-      # disable RSS/profile views after PoW; ruf.st is the mizuki redirect.
+      # disable RSS/profile views after PoW; ruf.st redirects to nitter.mizuki.st.
       # Keep as candidates only -- promote after scripts/probe_instances.py
       # reports non-zero items.
       - https://nitter.xitter.cc
       - https://shi.meowing.de
       - https://nitter.tiekoetter.is
       - https://ruf.st
+      - https://nitter.mizuki.st
       - https://teapaw.org
       - https://teapawt.net
       - https://xitter.cf
