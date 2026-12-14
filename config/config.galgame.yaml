@@ -59,6 +59,15 @@ provider:
       - https://nitter.jaydenha.uk
       # 新发现的候选，21 条（比上面两个还多一条），301 到 xitter.cf
       - https://nitter.cf
+      # 2026-12-12 用户点名的 HTML 可用族 / RSS 备用，与 config.yaml 保持一致：
+      # nitter.cf/gq、xitter.gq、teapawt.org、xitter.cf 属 Teapawt 同族，
+      # 浏览器过一次 Cloudflare Quick check 后 profile HTML 可能恢复；
+      # nitter.netbub.com 当前 RSS 不健康，留作 HTML 兜底。
+      - https://nitter.gq
+      - https://xitter.gq
+      - https://teapawt.org
+      - https://xitter.cf
+      - https://nitter.netbub.com
       # 以下按 2026-10-27 实测全部不可用，留作 fallback：实例会复活，
       # 而重排一次只要改这一处
       - https://nitter.tiekoetter.com
@@ -72,6 +81,9 @@ provider:
       - https://nitter.xitter.cc
       - https://x.n0g.xyz
       - https://tw.eir-nya.gay
+      # 2026-12-12 用户点名：浏览器过 JS 检查可用，但上游常回 Rate limited；
+      # 与 config.yaml / scripts/gplus_fetch.py 保持一致，放末尾。
+      - https://goyimx.com
 
     # Routes tried per instance:
     #   rss  -> GET /{username}/rss   (small, machine-readable, absolute dates)
